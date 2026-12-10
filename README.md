@@ -57,7 +57,7 @@ MinhaEstante/
 
 1. **Clone o repositório:**
    ```bash
-   git clone https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
+   git clone https://github.com/franciscogabriel222111-commits/progdismov.git
    cd SEU-REPOSITORIO
    ```
 
