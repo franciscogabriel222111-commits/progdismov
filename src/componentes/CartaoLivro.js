@@ -8,7 +8,7 @@ import { obterCoresStatus, STATUS_PADRAO } from '../utilitarios/statusLeitura';
 import { usarTema } from '../contextos/TemaContexto';
 import { espacos, fontes, raios, sombraCartao } from '../utilitarios/tema';
 
-// Cartão de livro usado nas listas de exploração e da estante.
+
 export default function CartaoLivro({
   livro,
   aoPressionar,
@@ -28,7 +28,7 @@ export default function CartaoLivro({
       style={({ pressed }) => [estilos.cartao, pressed && estilos.pressionado]}
       onPress={aoPressionar}
     >
-      {/* Capa do livro ou ícone quando não existe imagem */}
+      {}
       {capa ? (
         <Image source={{ uri: capa }} style={estilos.capa} />
       ) : (
@@ -45,7 +45,7 @@ export default function CartaoLivro({
           {obterPrimeiroAutor(livro)}
         </Text>
 
-        {/* Dados opcionais conforme a tela que usa o cartão */}
+        {}
         {mostrarDownloads && livro.download_count ? (
           <Text style={estilos.meta}>{livro.download_count} downloads</Text>
         ) : null}
@@ -78,7 +78,7 @@ export default function CartaoLivro({
   );
 }
 
-// Estilos montados a cada troca de tema.
+
 function criarEstilos(tema) {
   return StyleSheet.create({
     cartao: {

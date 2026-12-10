@@ -16,18 +16,17 @@ import { buscarLivros } from '../servicos/apiLivros';
 import { usarTema } from '../contextos/TemaContexto';
 import { espacos, fontes, raios } from '../utilitarios/tema';
 
-// Aba 1: lista os livros da API e filtra pelo título digitado.
+
 export default function TelaExplorar({ navigation }) {
   const { tema } = usarTema();
   const estilos = useMemo(() => criarEstilos(tema), [tema]);
 
-  // Estados da tela: dados, busca, carregamento e erro.
   const [livros, setLivros] = useState([]);
   const [busca, setBusca] = useState('');
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState(null);
 
-  // Carrega os livros da primeira página da API.
+
   const carregarLivros = useCallback(async () => {
     setCarregando(true);
     setErro(null);
@@ -42,18 +41,17 @@ export default function TelaExplorar({ navigation }) {
     }
   }, []);
 
-  // Busca os livros ao abrir a tela.
   useEffect(() => {
     carregarLivros();
   }, [carregarLivros]);
 
-  // Filtro local pelo título do livro.
+ 
   const termo = busca.trim().toLowerCase();
   const livrosFiltrados = termo
     ? livros.filter((livro) => livro.title?.toLowerCase().includes(termo))
     : livros;
 
-  // Abre a tela de detalhes ao tocar em um livro.
+ 
   function abrirDetalhes(livro) {
     navigation.navigate('Detalhes', { livro });
   }

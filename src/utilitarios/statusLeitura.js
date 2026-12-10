@@ -1,4 +1,3 @@
-// Status possíveis de leitura de um livro salvo.
 export const STATUS_PADRAO = 'Quero Ler';
 
 export const STATUS_LEITURA = [
@@ -7,7 +6,6 @@ export const STATUS_LEITURA = [
   { valor: 'Lido', icone: 'checkmark-circle-outline' },
 ];
 
-// Cores de cada selo na paleta clara e na escura.
 const CORES_STATUS = {
   'Quero Ler': {
     claro: { fundo: '#EAF0FE', texto: '#2F6FED' },
@@ -23,7 +21,6 @@ const CORES_STATUS = {
   },
 };
 
-// Devolve as cores do selo conforme o tema e o status informado.
 export function obterCoresStatus(modo, status) {
   const grupo = CORES_STATUS[status] ?? CORES_STATUS[STATUS_PADRAO];
   return modo === 'escuro' ? grupo.escuro : grupo.claro;

@@ -8,14 +8,14 @@ import { obterLivrosSalvos } from '../servicos/armazenamentoLocal';
 import { usarTema } from '../contextos/TemaContexto';
 import { espacos, fontes, raios } from '../utilitarios/tema';
 
-// Aba 2: mostra os livros salvos e abre as anotações.
+
 export default function TelaMinhaEstante({ navigation }) {
   const { tema } = usarTema();
   const estilos = useMemo(() => criarEstilos(tema), [tema]);
 
   const [livros, setLivros] = useState([]);
 
-  // Recarrega a estante sempre que a aba ganha foco.
+  
   useFocusEffect(
     useCallback(() => {
       let ativo = true;
@@ -30,7 +30,7 @@ export default function TelaMinhaEstante({ navigation }) {
     }, [])
   );
 
-  // Abre a tela de anotações do livro escolhido.
+  
   function abrirAnotacoes(livro) {
     navigation.navigate('AnotacoesLeitura', { livro });
   }

@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import { usarTema } from '../contextos/TemaContexto';
 import { espacos, fontes } from '../utilitarios/tema';
 
-// Indicador de carregamento com texto opcional.
+
 export default function Carregando({ texto = 'Carregando livros...' }) {
   const { tema } = usarTema();
   const estilos = useMemo(() => criarEstilos(tema), [tema]);
@@ -17,7 +17,7 @@ export default function Carregando({ texto = 'Carregando livros...' }) {
   );
 }
 
-// Estilos montados a cada troca de tema.
+
 function criarEstilos(tema) {
   return StyleSheet.create({
     area: {

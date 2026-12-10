@@ -20,7 +20,7 @@ import { formatarIdiomas, obterUrlCapa } from '../utilitarios/formatarLivro';
 import { usarTema } from '../contextos/TemaContexto';
 import { espacos, fontes, raios, sombraCartao } from '../utilitarios/tema';
 
-// Tela de detalhes do livro, aberta pelo Stack.
+
 export default function TelaDetalhes({ route }) {
   const { livro } = route.params;
   const { tema } = usarTema();
@@ -28,12 +28,12 @@ export default function TelaDetalhes({ route }) {
 
   const [estaSalvo, setEstaSalvo] = useState(false);
 
-  // Deixa a capa proporcional à largura da tela.
+  
   const { width } = useWindowDimensions();
   const larguraCapa = Math.min(width * 0.45, 210);
   const alturaCapa = larguraCapa * 1.45;
 
-  // Confere se o livro já está na estante sempre que a tela ganha foco.
+ 
   useFocusEffect(
     useCallback(() => {
       let ativo = true;
@@ -50,7 +50,7 @@ export default function TelaDetalhes({ route }) {
     }, [livro.id])
   );
 
-  // Salva ou remove o livro da estante.
+
   async function aoAlternarSalvar() {
     const atualizados = await alternarSalvarLivro(livro);
     setEstaSalvo(atualizados.some((item) => item.id === livro.id));

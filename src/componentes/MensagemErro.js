@@ -5,7 +5,7 @@ import { useMemo } from 'react';
 import { usarTema } from '../contextos/TemaContexto';
 import { espacos, fontes, raios } from '../utilitarios/tema';
 
-// Mensagem de erro de rede com botão de nova tentativa.
+
 export default function MensagemErro({
   mensagem = 'Ocorreu um erro. Tente novamente.',
   aoTentarNovamente,
@@ -34,7 +34,7 @@ export default function MensagemErro({
   );
 }
 
-// Estilos montados a cada troca de tema.
+
 function criarEstilos(tema) {
   return StyleSheet.create({
     area: {

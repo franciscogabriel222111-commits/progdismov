@@ -7,10 +7,10 @@ import {
 } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-// Chave usada para lembrar o tema escolhido pelo usuário.
+
 const CHAVE_TEMA = '@MinhaEstante:tema';
 
-// Paleta clara: fundo branco e textos escuros.
+
 export const temaClaro = {
   modo: 'claro',
   fundo: '#FFFFFF',
@@ -25,7 +25,7 @@ export const temaClaro = {
   perigoSuave: '#FCEDEC',
 };
 
-// Paleta escura: fundo quase preto e textos claros.
+
 export const temaEscuro = {
   modo: 'escuro',
   fundo: '#101317',
@@ -42,11 +42,11 @@ export const temaEscuro = {
 
 const TemaContexto = createContext(null);
 
-// Provedor que lê o tema salvo e entrega o tema atual para o app inteiro.
+
 export function ProvedorTema({ children }) {
   const [modoEscuro, setModoEscuro] = useState(false);
 
-  // Carrega a preferência salva ao abrir o aplicativo.
+  
   useEffect(() => {
     let ativo = true;
 
@@ -63,7 +63,7 @@ export function ProvedorTema({ children }) {
     };
   }, []);
 
-  // Alterna o tema e grava a escolha no AsyncStorage.
+  
   async function alternarTema() {
     const novoModoEscuro = !modoEscuro;
     setModoEscuro(novoModoEscuro);
@@ -89,7 +89,7 @@ export function ProvedorTema({ children }) {
   );
 }
 
-// Atalho para qualquer tela ou componente ler o tema atual.
+
 export function usarTema() {
   const contexto = useContext(TemaContexto);
 

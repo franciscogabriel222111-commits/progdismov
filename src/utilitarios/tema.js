@@ -1,7 +1,6 @@
 import { Platform } from 'react-native';
 
-// As cores ficam no TemaContexto; este arquivo guarda medidas fixas.
-// Escala de espaçamentos para manter o ritmo visual.
+
 export const espacos = {
   xs: 4,
   sm: 8,
@@ -11,7 +10,7 @@ export const espacos = {
   xxl: 32,
 };
 
-// Raios de borda reutilizados nos cartões e botões.
+
 export const raios = {
   sm: 8,
   md: 12,
@@ -19,7 +18,7 @@ export const raios = {
   pill: 999,
 };
 
-// Sombra leve, adaptada para iOS e Android.
+
 export const sombraCartao = Platform.select({
   ios: {
     shadowColor: '#0B1B3A',
@@ -31,7 +30,7 @@ export const sombraCartao = Platform.select({
   default: {},
 });
 
-// Tamanhos de fonte base.
+
 export const fontes = {
   titulo: 26,
   subtitulo: 18,

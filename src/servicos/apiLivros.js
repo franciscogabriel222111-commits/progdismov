@@ -1,7 +1,5 @@
-// URL base da API pública Gutendex.
 const URL_API = 'https://gutendex.com/books/';
 
-// Busca livros e devolve apenas o array results da resposta.
 export async function buscarLivros({
   termoBusca = '',
   pagina = 1,
@@ -9,7 +7,6 @@ export async function buscarLivros({
 } = {}) {
   const parametros = new URLSearchParams();
 
-  // As chaves da query são as esperadas pela API (search, page, languages).
   if (termoBusca) parametros.append('search', termoBusca);
   if (pagina) parametros.append('page', String(pagina));
   if (idiomas) parametros.append('languages', idiomas);

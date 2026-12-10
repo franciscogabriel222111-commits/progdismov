@@ -27,13 +27,12 @@ import {
 import { usarTema } from '../contextos/TemaContexto';
 import { espacos, fontes, raios } from '../utilitarios/tema';
 
-// 4ª tela: lê, escreve e salva a anotação, o status e exclui da estante.
+
 export default function TelaAnotacoesLeitura({ route, navigation }) {
   const { livro } = route.params;
   const { tema } = usarTema();
   const estilos = useMemo(() => criarEstilos(tema), [tema]);
-
-  // Estados da anotação, do status e das ações da tela.
+  
   const [anotacao, setAnotacao] = useState(livro.note ?? '');
   const [statusLeitura, setStatusLeitura] = useState(
     livro.statusLeitura ?? STATUS_PADRAO
@@ -42,7 +41,6 @@ export default function TelaAnotacoesLeitura({ route, navigation }) {
   const [salvando, setSalvando] = useState(false);
   const [salvo, setSalvo] = useState(false);
 
-  // Lê a anotação e o status atuais do AsyncStorage ao abrir a tela.
   useEffect(() => {
     let ativo = true;
 
@@ -61,7 +59,7 @@ export default function TelaAnotacoesLeitura({ route, navigation }) {
     };
   }, [livro]);
 
-  // Grava a anotação e o status permanentemente no AsyncStorage.
+  
   async function salvarLeitura() {
     setSalvando(true);
 
@@ -79,7 +77,7 @@ export default function TelaAnotacoesLeitura({ route, navigation }) {
     }
   }
 
-  // Confirma antes de excluir o livro da estante.
+  
   function excluirLivro() {
     Alert.alert(
       'Excluir da estante',

@@ -19,7 +19,7 @@ import { espacos } from '../utilitarios/tema';
 const Abas = createBottomTabNavigator();
 const Pilha = createNativeStackNavigator();
 
-// Botão de sol/lua que alterna o tema em todas as telas.
+
 function BotaoTema() {
   const { tema, modoEscuro, alternarTema } = usarTema();
 
@@ -39,7 +39,7 @@ function BotaoTema() {
   );
 }
 
-// Abas principais: Explorar e Minha Estante.
+
 function NavegadorAbas() {
   const { tema } = usarTema();
 
@@ -87,11 +87,11 @@ function NavegadorAbas() {
   );
 }
 
-// Stack que envolve as abas e as telas de detalhes e anotações.
+
 export default function NavegadorApp() {
   const { tema, modoEscuro } = usarTema();
 
-  // Tema do React Navigation montado a partir da paleta atual.
+  
   const temaNavegacao = useMemo(() => {
     const base = modoEscuro ? DarkTheme : DefaultTheme;
 

@@ -4,7 +4,6 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ProvedorTema, usarTema } from './src/contextos/TemaContexto';
 import NavegadorApp from './src/navegacao/NavegadorApp';
 
-// Conteúdo interno: a barra de status acompanha o tema escolhido.
 function ConteudoApp() {
   const { modoEscuro } = usarTema();
 
@@ -16,7 +15,7 @@ function ConteudoApp() {
   );
 }
 
-// Ponto de entrada do app: área segura, tema e navegação.
+
 export default function App() {
   return (
     <SafeAreaProvider>
