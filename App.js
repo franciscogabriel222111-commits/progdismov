@@ -1,20 +1,28 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-export default function App() {
+import { ProvedorTema, usarTema } from './src/contextos/TemaContexto';
+import NavegadorApp from './src/navegacao/NavegadorApp';
+
+// Conteúdo interno: a barra de status acompanha o tema escolhido.
+function ConteudoApp() {
+  const { modoEscuro } = usarTema();
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <>
+      <NavegadorApp />
+      <StatusBar style={modoEscuro ? 'light' : 'dark'} />
+    </>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+// Ponto de entrada do app: área segura, tema e navegação.
+export default function App() {
+  return (
+    <SafeAreaProvider>
+      <ProvedorTema>
+        <ConteudoApp />
+      </ProvedorTema>
+    </SafeAreaProvider>
+  );
+}
